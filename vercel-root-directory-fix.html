@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel Root Directory Fix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #d4af37; font-size: 2.5rem; margin-bottom: 20px; text-align: center; }
+        .error-box {
+            background: #2d1818;
+            border: 2px solid #ff4444;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            color: #ff8888;
+        }
+        .solution {
+            background: #1a1410;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .solution h2 { color: #d4af37; margin-bottom: 15px; }
+        .step {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        code {
+            background: #000;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #4ade80;
+            font-family: 'Courier New', monospace;
+        }
+        .settings-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .warning {
+            background: rgba(255, 200, 0, 0.1);
+            border-left: 4px solid #ffc800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid #4ade80;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .folder-structure {
+            background: #000;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        .correct { color: #4ade80; }
+        .wrong { color: #ff4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Vercel Root Directory Fix</h1>
+        
+        <div class="error-box">
+            <strong>❌ Error:</strong><br>
+            Couldn't find a package.json file in "/vercel/path0"<br>
+            Error: Command "yarn build" exited with 1
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Problem:</strong><br>
+            Vercel गलत folder में package.json ढूंढ रहा है। <br>
+            आपने शायद पूरा <code>portfolio-export</code> folder upload किया है, लेकिन <code>package.json</code> अंदर <code>frontend</code> folder में है।
+        </div>
+
+        <h2 style="color: #d4af37; margin: 40px 0 20px;">📁 GitHub Repository Structure Check</h2>
+
+        <div class="solution">
+            <h3 style="color: #f0c84f; margin-bottom: 15px;">आपका GitHub folder structure कैसा है?</h3>
+
+            <div class="folder-structure">
+                <strong class="wrong">❌ Wrong Structure:</strong><br>
+                your-repo/<br>
+                ├── portfolio-export/<br>
+                │   ├── frontend/<br>
+                │   │   ├── package.json  ← यहाँ है<br>
+                │   │   ├── src/<br>
+                │   │   └── public/<br>
+                │   └── backend/<br>
+                └── README.md
+            </div>
+
+            <div class="folder-structure">
+                <strong class="correct">✅ Correct Structure (Option 1):</strong><br>
+                your-repo/<br>
+                ├── package.json  ← root में होना चाहिए<br>
+                ├── src/<br>
+                ├── public/<br>
+                ├── craco.config.js<br>
+                ├── tailwind.config.js<br>
+                └── vercel.json
+            </div>
+
+            <div class="folder-structure">
+                <strong class="correct">✅ Correct Structure (Option 2):</strong><br>
+                your-repo/<br>
+                ├── frontend/  ← Vercel को यहाँ point करना होगा<br>
+                │   ├── package.json<br>
+                │   ├── src/<br>
+                │   └── public/<br>
+                └── backend/
+            </div>
+        </div>
+
+        <div class="solution">
+            <h2>✅ Solution 1: Set Root Directory in Vercel (सबसे आसान)</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Vercel Dashboard खोलें</strong><br>
+                अपना project open करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Settings → General</strong><br>
+                Settings tab में जाएं, फिर General section
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Root Directory Set करें</strong><br>
+                "Root Directory" option ढूंढें और Edit करें
+                
+                <div class="settings-box" style="margin-top: 15px;">
+अगर structure है:<br>
+your-repo/portfolio-export/frontend/<br><br>
+
+तो Root Directory: <span class="correct">portfolio-export/frontend</span><br><br>
+
+या अगर structure है:<br>
+your-repo/frontend/<br><br>
+
+तो Root Directory: <span class="correct">frontend</span>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Build Settings भी Update करें</strong><br>
+                Settings → Build & Development Settings में:
+                
+                <div class="settings-box" style="margin-top: 15px;">
+Framework Preset: <span class="correct">Other</span><br>
+Build Command: <span class="correct">yarn build</span><br>
+Output Directory: <span class="correct">build</span><br>
+Install Command: <span class="correct">yarn install</span><br>
+Root Directory: <span class="correct">frontend</span> (या जो भी path हो)
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Save और Redeploy</strong><br>
+                • Settings save करें<br>
+                • Deployments tab में जाएं<br>
+                • Redeploy करें
+            </div>
+
+            <div class="success">
+                ✅ अब deploy हो जाएगा!
+            </div>
+        </div>
+
+        <div class="solution">
+            <h2>✅ Solution 2: Fix GitHub Repository Structure</h2>
+            
+            <div class="warning">
+                <strong>Better approach:</strong> GitHub repository को सही structure में reorganize करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>सही files upload करें</strong><br>
+                GitHub repository में सिर्फ <code>frontend</code> folder की contents upload करें, पूरा folder structure नहीं
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Repository में होना चाहिए:</strong>
+                
+                <div class="folder-structure" style="margin-top: 15px;">
+your-repo/ (root)<br>
+├── package.json  ✅<br>
+├── src/  ✅<br>
+├── public/  ✅<br>
+├── craco.config.js  ✅<br>
+├── tailwind.config.js  ✅<br>
+├── vercel.json  ✅<br>
+└── README.md
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Files कैसे upload करें:</strong><br>
+                • Downloaded package extract करें<br>
+                • <code>portfolio-export/frontend/</code> folder open करें<br>
+                • इस folder की <strong>सभी contents</strong> (files और folders) copy करें<br>
+                • GitHub repository की <strong>root</strong> में upload करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Vercel में Redeploy</strong><br>
+                अब Vercel automatically detect करेगा और deploy हो जाएगा
+            </div>
+        </div>
+
+        <div class="solution">
+            <h2>🎯 Quick Fix Commands (अगर Git use कर रहे हैं)</h2>
+            
+            <div class="settings-box">
+# Download और extract करें<br>
+tar -xzf atul-shukla-portfolio-website.tar.gz<br>
+cd portfolio-export/frontend<br><br>
+
+# Git initialize करें<br>
+git init<br>
+git add .<br>
+git commit -m "Initial commit"<br><br>
+
+# GitHub से connect करें<br>
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git<br>
+git branch -M main<br>
+git push -u origin main<br><br>
+
+# अब Vercel में:<br>
+# Root Directory: ./ (या blank छोड़ें)
+            </div>
+        </div>
+
+        <div class="warning">
+            <h3 style="margin-bottom: 10px;">⚠️ Important Points:</h3>
+            <ul style="margin-left: 20px;">
+                <li>Package.json Vercel को root directory में या specified root directory में मिलना चाहिए</li>
+                <li>पूरा <code>portfolio-export</code> folder upload मत करें</li>
+                <li>सिर्फ <code>frontend</code> folder की contents upload करें</li>
+                <li>या Vercel में Root Directory properly set करें</li>
+            </ul>
+        </div>
+
+        <div class="success" style="text-align: center; padding: 30px; margin-top: 40px;">
+            <h3 style="margin-bottom: 15px;">✅ Success होने के बाद:</h3>
+            <p style="line-height: 2;">
+                ✅ Vercel build command successfully चलेगा<br>
+                ✅ Site deploy हो जाएगी<br>
+                ✅ आपको live URL मिलेगा<br>
+                ✅ Custom domain add कर सकते हैं
+            </p>
+        </div>
+
+        <div style="background: #1a1410; padding: 30px; border-radius: 10px; margin: 40px 0; text-align: center;">
+            <h3 style="color: #d4af37; margin-bottom: 15px;">🆘 अभी भी Problem?</h3>
+            <p style="margin-bottom: 20px;">
+                अपना GitHub repository का screenshot share करें<br>
+                या exact folder structure बताएं<br>
+                मैं तुरंत exact solution दूंगा!
+            </p>
+        </div>
+    </div>
+</body>
+</html>

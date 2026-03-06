@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel Error Fix Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .error-box {
+            background: #2d1818;
+            border: 2px solid #ff4444;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .solution {
+            background: #1a1410;
+            border-left: 4px solid #d4af37;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        .solution h2 {
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        .step {
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .step-number {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        code {
+            background: #000;
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: #4ade80;
+            font-family: 'Courier New', monospace;
+        }
+        .settings-box {
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .settings-box div {
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+        }
+        .settings-box div:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #888;
+            display: inline-block;
+            width: 180px;
+        }
+        .value {
+            color: #4ade80;
+            font-weight: bold;
+        }
+        .warning {
+            background: rgba(255, 200, 0, 0.1);
+            border-left: 4px solid #ffc800;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: rgba(74, 222, 128, 0.1);
+            border-left: 4px solid #4ade80;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f0c84f 100%);
+            color: #0a0a0a;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+        }
+        img { max-width: 100%; border-radius: 8px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Vercel Error Fix</h1>
+        
+        <div class="error-box">
+            <strong style="color: #ff4444;">❌ Error:</strong><br>
+            sh: line 1: react-scripts: command not found<br>
+            Error: Command "react-scripts build" exited with 127
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Problem:</strong><br>
+            Vercel is trying to run <code>react-scripts build</code> but your project uses <code>craco build</code>
+        </div>
+
+        <div class="solution">
+            <h2>✅ Solution 1: Vercel Dashboard Fix (5 minutes)</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Go to Vercel Dashboard</strong><br>
+                Open your project: <a href="https://vercel.com/dashboard" target="_blank" style="color: #d4af37;">https://vercel.com/dashboard</a>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Click "Settings" Tab</strong><br>
+                Top menu में Settings पर click करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Build & Development Settings</strong><br>
+                Scroll down और "Build & Development Settings" section में "Edit" click करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Update These Settings:</strong>
+                <div class="settings-box">
+                    <div>
+                        <span class="label">Framework Preset:</span>
+                        <span class="value">Other</span>
+                    </div>
+                    <div>
+                        <span class="label">Build Command:</span>
+                        <span class="value">yarn build</span>
+                    </div>
+                    <div>
+                        <span class="label">Output Directory:</span>
+                        <span class="value">build</span>
+                    </div>
+                    <div>
+                        <span class="label">Install Command:</span>
+                        <span class="value">yarn install</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Save Settings</strong><br>
+                "Save" button पर click करें
+            </div>
+
+            <div class="step">
+                <span class="step-number">6</span>
+                <strong>Redeploy</strong><br>
+                • "Deployments" tab पर जाएं<br>
+                • Latest deployment पर "..." menu click करें<br>
+                • "Redeploy" select करें<br>
+                • Wait 2-3 minutes
+            </div>
+
+            <div class="success">
+                <strong>✅ Done!</strong> Your site will deploy successfully!
+            </div>
+        </div>
+
+        <div class="solution">
+            <h2>✅ Solution 2: Add vercel.json File</h2>
+            
+            <p>अगर आप GitHub से deploy कर रहे हैं, तो यह file add करें:</p>
+            
+            <p style="margin: 15px 0;"><strong>File:</strong> <code>vercel.json</code> (frontend folder में)</p>
+            
+            <div class="settings-box">
+{
+  "buildCommand": "yarn build",
+  "outputDirectory": "build",
+  "installCommand": "yarn install",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+            </div>
+
+            <div class="step">
+                <strong>Steps:</strong><br>
+                1. यह file अपने frontend folder में save करें<br>
+                2. GitHub पर push करें<br>
+                3. Vercel automatically redeploy करेगा<br>
+                4. ✅ Done!
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Important:</strong><br>
+            • Framework Preset को "Create React App" से "Other" में change करना जरूरी है<br>
+            • Build command <code>yarn build</code> ही use करें, <code>react-scripts build</code> नहीं<br>
+            • Output directory हमेशा <code>build</code> होना चाहिए
+        </div>
+
+        <div class="success" style="text-align: center; padding: 30px;">
+            <h3 style="margin-bottom: 15px;">🎉 Success होने के बाद:</h3>
+            <p>• Your portfolio live हो जाएगा<br>
+            • URL मिलेगा: yoursite.vercel.app<br>
+            • Custom domain add कर सकते हैं<br>
+            • हर GitHub push पर auto-deploy होगा</p>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <a href="/download.html" class="button">← Download Package</a>
+            <a href="/github-guide.html" class="button">GitHub Guide</a>
+        </div>
+
+        <p style="text-align: center; color: #666; margin-top: 40px;">
+            Need more help? Error अभी भी आ रहा है?<br>
+            Screenshot share करें या exact error message बताएं! 🚀
+        </p>
+    </div>
+</body>
+</html>

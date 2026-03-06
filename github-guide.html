@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Upload Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #0a0a0a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        h1 { color: #d4af37; font-size: 2.5rem; margin-bottom: 10px; }
+        h2 { color: #f0c84f; margin-top: 40px; border-bottom: 2px solid #d4af37; padding-bottom: 10px; }
+        h3 { color: #d4af37; margin-top: 30px; }
+        .step {
+            background: #1a1410;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+        .step-number {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        code {
+            background: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #d4af37;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            border: 1px solid #333;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        .info-box {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #d4af37;
+        }
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f0c84f 100%);
+            color: #0a0a0a;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 10px 10px 10px 0;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        ul { margin-left: 20px; }
+        li { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>📚 GitHub Upload Guide</h1>
+    <p style="font-size: 1.2rem; color: #888;">Complete step-by-step instructions to upload your portfolio to GitHub and deploy for FREE</p>
+
+    <div class="info-box">
+        <h3>🎯 What You'll Achieve:</h3>
+        <ul>
+            <li>✅ Store your code safely on GitHub</li>
+            <li>✅ Deploy directly from GitHub to Vercel (FREE)</li>
+            <li>✅ Access your code from anywhere</li>
+            <li>✅ Automatic deployments on every update</li>
+            <li>✅ Professional workflow</li>
+        </ul>
+    </div>
+
+    <h2>🚀 Quick Path (Recommended)</h2>
+    
+    <div class="step">
+        <span class="step-number">1</span>
+        <strong>Download Your Portfolio</strong>
+        <p>First, download your portfolio package:</p>
+        <a href="/atul-shukla-portfolio-website.tar.gz" class="button" download>⬇️ Download Portfolio (41KB)</a>
+        <p>Extract the file on your computer</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <strong>Create GitHub Account</strong>
+        <p>Go to <a href="https://github.com" target="_blank" style="color: #d4af37;">https://github.com</a> and sign up (FREE)</p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <strong>Create New Repository</strong>
+        <ol>
+            <li>Click the <strong>"+"</strong> button (top right corner)</li>
+            <li>Click <strong>"New repository"</strong></li>
+            <li>Repository name: <code>portfolio-website</code></li>
+            <li>Description: "My professional portfolio"</li>
+            <li>Choose Public or Private</li>
+            <li><strong>DON'T</strong> check "Initialize with README"</li>
+            <li>Click <strong>"Create repository"</strong></li>
+        </ol>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <strong>Upload Your Code (Easiest Method)</strong>
+        <ol>
+            <li>On your GitHub repository page, click <strong>"uploading an existing file"</strong></li>
+            <li>Drag and drop the <code>portfolio-export/frontend</code> folder</li>
+            <li>Click <strong>"Commit changes"</strong></li>
+        </ol>
+        <div class="info-box">
+            <p><strong>💡 Alternative:</strong> Use Git commands (see detailed guide below)</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <strong>Deploy to Vercel (FREE)</strong>
+        <ol>
+            <li>Go to <a href="https://vercel.com" target="_blank" style="color: #d4af37;">https://vercel.com</a></li>
+            <li>Click <strong>"Sign Up"</strong> (use your GitHub account)</li>
+            <li>Click <strong>"New Project"</strong></li>
+            <li>Click <strong>"Import Git Repository"</strong></li>
+            <li>Select your <code>portfolio-website</code> repository</li>
+            <li>Configure:
+                <ul>
+                    <li><strong>Framework:</strong> Create React App</li>
+                    <li><strong>Build Command:</strong> <code>yarn build</code></li>
+                    <li><strong>Output Directory:</strong> <code>build</code></li>
+                </ul>
+            </li>
+            <li>Click <strong>"Deploy"</strong></li>
+        </ol>
+        <p>🎉 Your site will be live in 2-3 minutes at <code>yoursite.vercel.app</code></p>
+    </div>
+
+    <div class="step">
+        <span class="step-number">6</span>
+        <strong>Add Custom Domain (Optional)</strong>
+        <ol>
+            <li>Buy domain from Namecheap/GoDaddy (~$10/year)</li>
+            <li>In Vercel dashboard, go to your project</li>
+            <li>Click <strong>"Settings"</strong> → <strong>"Domains"</strong></li>
+            <li>Add your domain</li>
+            <li>Update DNS records as instructed</li>
+            <li>Wait 5-30 minutes for DNS propagation</li>
+        </ol>
+    </div>
+
+    <h2>💻 Using Git Commands (Advanced)</h2>
+
+    <div class="info-box">
+        <p>If you have Git installed on your computer, you can use these commands:</p>
+    </div>
+
+    <pre><code># Extract your package
+tar -xzf atul-shukla-portfolio-website.tar.gz
+cd portfolio-export/frontend
+
+# Initialize Git
+git init
+git add .
+git commit -m "Initial commit - Portfolio website"
+
+# Connect to GitHub (replace YOUR_USERNAME and YOUR_REPO)
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git branch -M main
+git push -u origin main</code></pre>
+
+    <div class="info-box">
+        <p><strong>Note:</strong> GitHub may ask for a Personal Access Token instead of password.</p>
+        <p>Create one at: <a href="https://github.com/settings/tokens" target="_blank" style="color: #d4af37;">https://github.com/settings/tokens</a></p>
+    </div>
+
+    <h2>📱 Update Your Site Anytime</h2>
+
+    <div class="step">
+        <p>After GitHub + Vercel setup, every time you push to GitHub, your site auto-updates!</p>
+        <pre><code># Make changes to your code
+# Then push to GitHub:
+git add .
+git commit -m "Updated about section"
+git push
+
+# Vercel automatically deploys! 🚀</code></pre>
+    </div>
+
+    <h2>💰 Total Cost Breakdown</h2>
+
+    <div class="info-box">
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #333;"><strong>GitHub</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #333; text-align: right; color: #4ade80;"><strong>FREE</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #333;"><strong>Vercel Hosting</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #333; text-align: right; color: #4ade80;"><strong>FREE</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #333;"><strong>Custom Domain</strong></td>
+                <td style="padding: 10px; border-bottom: 1px solid #333; text-align: right;">$10-15/year</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border-top: 2px solid #d4af37;"><strong>Total Cost</strong></td>
+                <td style="padding: 10px; border-top: 2px solid #d4af37; text-align: right; color: #d4af37; font-size: 1.3rem;"><strong>~$10-15/year</strong></td>
+            </tr>
+        </table>
+        <p style="margin-top: 20px; color: #4ade80;"><strong>vs Monthly Services: $20-50/month ($240-600/year)</strong></p>
+        <p style="font-size: 1.3rem; color: #d4af37;"><strong>You Save: ~$230-585/year! 💰</strong></p>
+    </div>
+
+    <h2>📞 Need Help?</h2>
+
+    <div class="info-box">
+        <ul>
+            <li><a href="https://docs.github.com" target="_blank" style="color: #d4af37;">GitHub Documentation</a></li>
+            <li><a href="https://vercel.com/docs" target="_blank" style="color: #d4af37;">Vercel Documentation</a></li>
+            <li><a href="/GITHUB-GUIDE.md" download style="color: #d4af37;">Download Detailed Guide (Markdown)</a></li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin-top: 60px; padding: 40px; background: #1a1410; border-radius: 10px;">
+        <h3 style="margin-top: 0;">🎉 Ready to Get Started?</h3>
+        <a href="/atul-shukla-portfolio-website.tar.gz" class="button" download>⬇️ Download Your Portfolio</a>
+        <a href="https://github.com" class="button" target="_blank">Go to GitHub →</a>
+    </div>
+
+    <p style="text-align: center; color: #666; margin-top: 40px;">
+        Built with Emergent AI • Your code, your rules! ✨
+    </p>
+</body>
+</html>
